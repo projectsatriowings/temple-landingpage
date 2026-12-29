@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.auth/
+*.lock
+playwright/.auth/
+*storageState*.json
+*cookies*.json
+*session*.json
+*.pem
+*.key
+*.tmp

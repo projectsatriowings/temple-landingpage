@@ -1,0 +1,195 @@
+{
+  "version": 14,
+  "updatedAt": "2026-12-29T11:47:11.546Z",
+  "items": [
+    {
+      "slug": "overview",
+      "route": "/admin/overview",
+      "role": "ADMIN",
+      "labelEn": "Admin Overview",
+      "labelTa": "நிர்வாக முகப்பு",
+      "descEn": "Bookings, daily collections, staff status and alerts in one view.",
+      "descTa": "முன்பதிவுகள், தினசரி வசூல் மற்றும் பணியாளர் நிலை ஒரே திரையில்.",
+      "tablet": {
+        "src": "/previews/tablet/overview.png",
+        "hash": "d48f934e3de9",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:46:24.940Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/overview.png",
+        "hash": "84f82f684ab0",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:46:24.668Z"
+      },
+      "mobile": {
+        "src": "/previews/mobile/overview.png",
+        "hash": "58e2936907b9",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:46:24.937Z"
+      }
+    },
+    {
+      "slug": "counter-home",
+      "route": "/admin/counter-home",
+      "role": "COUNTER",
+      "labelEn": "Counter Home",
+      "labelTa": "கவுன்டர் முகப்பு",
+      "descEn": "Fast walk-in pooja bookings, slot checks and instant pass printing.",
+      "descTa": "விரைவான நேரடி முன்பதிவுகள், காலியிடங்கள் மற்றும் சீட்டு வழங்கல்.",
+      "tablet": {
+        "src": "/previews/tablet/counter-home.png",
+        "hash": "e1ecc6dbda44",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:36.924Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/counter-home.png",
+        "hash": "5b20e7930ace",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:37.772Z"
+      },
+      "mobile": {
+        "src": "/previews/mobile/counter-home.png",
+        "hash": "0a47edb68783",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:38.263Z"
+      }
+    },
+    {
+      "slug": "priest-home",
+      "route": "/admin/priest-home",
+      "role": "PRIEST",
+      "labelEn": "Priest Home",
+      "labelTa": "அர்ச்சகர் முகப்பு",
+      "descEn": "Ordered pooja schedule with timings and devotee sankalpam details.",
+      "descTa": "வரிசைப்படுத்தப்பட்ட பூஜை நேரங்களும் பக்தர் விவரங்களும்.",
+      "desktop": {
+        "src": "/previews/desktop/priest-home.png",
+        "hash": "a03f6dbdf535",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:46.445Z"
+      },
+      "mobile": {
+        "src": "/previews/mobile/priest-home.png",
+        "hash": "dda95edc3299",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:46.631Z"
+      },
+      "tablet": {
+        "src": "/previews/tablet/priest-home.png",
+        "hash": "534daef60bc8",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:47.385Z"
+      }
+    },
+    {
+      "slug": "accountant-home",
+      "route": "/admin/accountant-home",
+      "role": "ACCOUNTANT",
+      "labelEn": "Accountant Home",
+      "labelTa": "கணக்காளர் முகப்பு",
+      "descEn": "Daily collection reconciliation, receipts, donations and expenses.",
+      "descTa": "தினசரி வசூல் சரிபார்ப்பு, ரசீதுகள், நன்கொடை மற்றும் செலவுகள்.",
+      "tablet": {
+        "src": "/previews/tablet/accountant-home.png",
+        "hash": "b9dd55010060",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:59.327Z"
+      },
+      "mobile": {
+        "src": "/previews/mobile/accountant-home.png",
+        "hash": "4bbb164297b3",
+        "source": "captured",
+        "updatedAt": "2026-12-29T09:59:59.562Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/accountant-home.png",
+        "hash": "7874fc1eec2c",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:31:52.091Z"
+      }
+    },
+    {
+      "slug": "communications",
+      "route": "/admin/communications",
+      "role": "ADMIN",
+      "labelEn": "Communications",
+      "labelTa": "தகவல் தொடர்பு",
+      "descEn": "Booking reminders and festival notices over WhatsApp, SMS and email.",
+      "descTa": "WhatsApp, SMS, மின்னஞ்சல் வழியாக நினைவூட்டல் மற்றும் விழா அறிவிப்புகள்.",
+      "tablet": {
+        "src": "/previews/tablet/communications.png",
+        "hash": "821c048e8d6f",
+        "source": "captured",
+        "updatedAt": "2026-12-29T10:00:14.297Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/communications.png",
+        "hash": "dc7b978ae900",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:32:00.286Z"
+      },
+      "mobile": {
+        "src": "/previews/mobile/communications.png",
+        "hash": "28264ab592b7",
+        "source": "captured",
+        "updatedAt": "2026-12-29T10:00:15.443Z"
+      }
+    },
+    {
+      "slug": "website",
+      "route": "/website",
+      "role": "DEVOTEE",
+      "labelEn": "Public Website",
+      "labelTa": "பொது இணையதளம்",
+      "descEn": "Public temple portal with timings, seva catalogue and announcements.",
+      "descTa": "கோயில் நேரங்கள், சேவைப் பட்டியல் மற்றும் அறிவிப்புகளுடன் பொது இணையதளம்.",
+      "mobile": {
+        "src": "/previews/mobile/website.png",
+        "hash": "836eae62f907",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:47:04.660Z"
+      },
+      "tablet": {
+        "src": "/previews/tablet/website.png",
+        "hash": "6508eae707a7",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:47:03.434Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/website.png",
+        "hash": "ef489cc88d3c",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:47:05.221Z"
+      }
+    },
+    {
+      "slug": "mobile",
+      "route": "/mobile",
+      "role": "DEVOTEE",
+      "labelEn": "Devotee Mobile",
+      "labelTa": "பக்தர் மொபைல்",
+      "descEn": "Mobile darshan booking, live queue status and QR entrance passes.",
+      "descTa": "மொபைல் தரிசன முன்பதிவு, வரிசை நிலை மற்றும் QR நுழைவுச் சீட்டு.",
+      "mobile": {
+        "src": "/previews/mobile/mobile.png",
+        "hash": "78157784300a",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:32:12.105Z"
+      },
+      "tablet": {
+        "src": "/previews/tablet/mobile.png",
+        "hash": "84d4934072ac",
+        "source": "captured",
+        "updatedAt": "2026-12-29T11:20:01.913Z"
+      },
+      "desktop": {
+        "src": "/previews/desktop/mobile.png",
+        "hash": "8d101e32f50d",
+        "source": "captured",
+        "updatedAt": "2026-12-29T10:02:46.448Z"
+      }
+    }
+  ]
+}

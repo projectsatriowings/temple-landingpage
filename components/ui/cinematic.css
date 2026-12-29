@@ -1,0 +1,30 @@
+﻿.cine{height:auto;background:#230912}
+.cine-stage{height:100svh;position:relative;top:0;overflow:hidden;isolation:isolate}
+.cine .hero{height:100%;display:flex;align-items:center;z-index:2;background:linear-gradient(120deg,#200812,#521620)}
+.cine .hero img{width:54%;object-position:center 12%;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.cine .hero:before{background:linear-gradient(90deg,#25071277 40%,transparent 75%)}
+.cine .copy{padding:0 0 8vh}.cine .copy em{display:inline-block;padding-right:.1em}
+
+.drawing-layer{position:absolute;pointer-events:none;z-index:-2;object-fit:cover;object-position:center 12%;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.drawing .hero img:not([style]),.drawing .embers{opacity:0}
+.cine .embers{transition:opacity .7s;pointer-events:none}
+@media(max-width:800px){
+ .cine .hero{justify-content:flex-end}
+ .cine .hero img{width:100%;height:48%;flex:1;min-height:0}
+ .cine .hero img,.drawing-layer{mask-image:linear-gradient(transparent,black 13%);object-position:center 8%}
+ .cine .copy{padding:5vh 0 12px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:589px){
+ .cine-stage,.cine .hero{height:auto}.cine .copy{padding:50px 0}.cine .hero img{min-height:250px}
+}
+@keyframes temple-depth{to{transform:perspective(1200px) translateY(6%) rotateY(-4deg) scale(1.09)}}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ .cine{view-timeline-name:--temple}
+ .cine .hero img,.drawing-layer{animation:temple-depth linear both;animation-timeline:--temple;animation-range:exit 0% exit 100%}
+ }
+}
+.cine .hero img,.cine .drawing-layer{position:absolute;inset:0;width:100%;height:100%;object-position:50% 9%;mask-image:none}
+.cine .hero:before{background:linear-gradient(90deg,#1e0312ed,#270614b5 35%,#27061415 74%)}
+.cine .copy{text-align:left;text-shadow:0 2px 12px #1f071780}
+@media(max-width:800px){.cine .hero{justify-content:center}.cine .hero:before{background:linear-gradient(90deg,#200818ed,#26071977),linear-gradient(0deg,#20081888,transparent)}.cine .copy{padding:48px 0}}
