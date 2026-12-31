@@ -1,4 +1,5 @@
-﻿import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ChevronLeft,
@@ -70,7 +71,8 @@ function PreviewImage({
   )
 }
 
-function TabletFrame({
+function DeviceFrame({
+  phone,
   src,
   alt,
   active,
@@ -78,6 +80,7 @@ function TabletFrame({
   onOpen,
   ta,
 }: {
+  phone: boolean
   src: string
   alt: string
   active: boolean
@@ -89,31 +92,31 @@ function TabletFrame({
     <div
       className={cn(
         'relative select-none',
-        embedded ? 'w-[96cqw] sm:w-[min(78cqw,calc(100cqw-104px))] lg:w-[min(78cqw,calc(100cqw-104px),max(210px,calc(128dvh-575px)))]' : 'w-[min(640px,84vw)]'
+        phone ? 'mx-auto w-[min(80cqw,280px)] lg:w-[min(265px,max(195px,calc((100dvh-390px)*0.462)))]' : embedded ? 'w-[99cqw] sm:w-[calc(100cqw-82px)] lg:w-[min(calc(100cqw-82px),max(240px,calc(133dvh-458px)))]' : 'w-[min(640px,84vw)]'
       )}
     >
       {/* Side hardware buttons */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[3px] right-12 h-[4px] w-10 rounded-t-sm bg-[#462f33]"
+        className="pointer-events-none absolute -top-[3px] right-12 h-[4px] w-10 rounded-t-sm bg-[#4A433E]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 -right-[3px] h-9 w-[4px] rounded-r-sm bg-[#462f33]"
+        className="pointer-events-none absolute top-12 -right-[3px] h-9 w-[4px] rounded-r-sm bg-[#4A433E]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 -right-[3px] h-9 w-[4px] rounded-r-sm bg-[#462f33]"
+        className="pointer-events-none absolute top-24 -right-[3px] h-9 w-[4px] rounded-r-sm bg-[#4A433E]"
       />
       {/* Tablet body */}
-      <div className="relative rounded-[21px] border border-[#6b5055]/60 bg-gradient-to-b from-[#2f1b1e] via-[#1d0f12] to-[#14090b] p-[6px] sm:p-[8px] shadow-[0_10px_22px_rgba(45,10,18,0.19)]">
+      <div style={phone ? {borderRadius:32,padding:"16px 5px 13px",background:"linear-gradient(110deg,#4A433E,#1F1A17 12%,#1F1A17 88%,#4A433E)",boxShadow:"inset 0 0 0 2px rgba(74,67,62,0.85),0 7px 14px rgba(31,26,23,0.22)"} : undefined} className="relative rounded-[21px] border border-[#4A433E]/60 bg-[#1F1A17] p-[6px] sm:p-[8px] shadow-[0_10px_22px_rgba(31,26,23,0.19)]">
         {/* Front camera dot */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[2px] left-1/2 z-10 h-1 w-1 -translate-x-1/2 rounded-full bg-[#4a3236] ring-1 ring-[#12080a]"
+          className="pointer-events-none absolute top-[2px] left-1/2 z-10 h-1 w-1 -translate-x-1/2 rounded-full bg-[#4A433E] ring-1 ring-[#1F1A17]"
         />
-        {/* Tablet screen area */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[15px] bg-[#fff9f0] ring-1 ring-black/40">
+        {phone && <><span className="absolute top-[7px] left-1/2 -translate-x-1/2 h-1 w-9 rounded-full bg-black ring-1 ring-white/15"/><span className="absolute bottom-[5px] left-1/2 -translate-x-1/2 h-[3px] w-1/3 rounded-full bg-white/75"/></>}
+        <div style={phone ? {aspectRatio:"390 / 844",borderRadius:21} : undefined} className="relative aspect-[4/3] w-full overflow-hidden rounded-[15px] bg-[#FFF9F0] ring-1 ring-[#1F1A17]/40">
           <PreviewImage
             src={src}
             alt={alt}
@@ -127,7 +130,7 @@ function TabletFrame({
                 onOpen()
               }}
               aria-label={ta ? 'பெரிதாகப் பார்க்க' : 'Open fullscreen preview'}
-              className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#ffdd94]/70 bg-[#2b0912]/80 px-2.5 py-1 text-[11px] font-semibold text-[#fff7e8] backdrop-blur-sm transition hover:bg-[#56121c]"
+              className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C9A227] bg-[#7A1F2B]/90 px-2.5 py-1 text-[11px] font-semibold text-[#FFF9F0] backdrop-blur-sm transition hover:bg-[#E8751A]"
             >
               <Maximize2 className="h-3 w-3" />
               {ta ? 'பெரிதாக்க' : 'Zoom'}
@@ -192,8 +195,8 @@ export function ThreeDPreviewCarousel({
     sidebar?.addEventListener('click',restartOnClick)
     const measure=()=>{
       const mobile=window.innerWidth<640
-      setHeight(frame.offsetHeight+32+(mobile?42:0))
-      setSpread(Math.round(frame.offsetWidth*(mobile?.53:.48)))
+      setHeight(frame.offsetHeight+(embedded?28:36)+(mobile?42:0))
+      setSpread(Math.round(frame.offsetWidth*(mode==="mobile"?1.1:mobile?.53:embedded?.52:.48)))
     }
     measure()
     const ro=new ResizeObserver(measure)
@@ -201,7 +204,7 @@ export function ThreeDPreviewCarousel({
     const io=new IntersectionObserver(([e])=>setVisible(e.isIntersecting))
     io.observe(el)
     return ()=>{ro.disconnect();io.disconnect();sidebar?.removeEventListener('click',restartOnClick)}
-  },[activeRoleId,count])
+  },[activeRoleId,count,mode,embedded])
   useEffect(()=>{
     if(window.matchMedia("(min-width:1024px) and (min-height:600px)").matches||!visible||lightboxOpen||count<2||dragOffset)return
     const timer=setTimeout(()=>{if(!document.hidden)select((safeIndex+1)%count);else resetTimer()},6000)
@@ -241,14 +244,33 @@ export function ThreeDPreviewCarousel({
 
   useEffect(() => {
     if (!lightboxOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false)
       else if (e.key === 'ArrowRight') stepBy(1)
       else if (e.key === 'ArrowLeft') stepBy(-1)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [lightboxOpen, stepBy])
+
+  const closeAndGoDevotee = useCallback(() => {
+    setLightboxOpen(false)
+    requestAnimationFrame(() => {
+      document.querySelector('.devotee-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [])
+
+  const onZoomWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    if (e.deltaY > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 4) {
+      closeAndGoDevotee()
+    }
+  }, [closeAndGoDevotee])
 
   const onStageKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (lightboxOpen || e.target!==e.currentTarget) return
@@ -318,9 +340,9 @@ export function ThreeDPreviewCarousel({
       aria-live="polite"
       data-manifest-version={manifest.version}
       className={cn(
-        'relative min-w-0 overflow-x-clip',
+        'relative min-w-0 overflow-hidden',
         embedded &&
-          'rounded-[22px] border border-[#ebdcca] bg-gradient-to-b from-[#fffaf2] to-[#fff3df] px-3 py-5 sm:px-6 sm:py-6 shadow-[0_18px_40px_rgba(122,31,43,0.08)]',
+          'rounded-[22px] border border-[#F7EDE0] bg-gradient-to-b from-[#FFF9F0] to-[#F7EDE0] px-1 py-2 sm:px-2 shadow-[0_18px_40px_rgba(122,31,43,0.08)]',
         className
       )}
     >
@@ -337,7 +359,7 @@ export function ThreeDPreviewCarousel({
         onPointerCancel={finishDrag}
         onPointerLeave={finishDrag}
         className={cn(
-          'relative mx-auto flex w-full items-center justify-center pb-[42px] sm:pb-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#e8751a]/60 focus-visible:ring-offset-2 rounded-2xl',
+          'relative mx-auto flex w-full items-center justify-center pb-[42px] sm:pb-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#E8751A]/60 focus-visible:ring-offset-2 rounded-2xl',
           "transition-[height] duration-300"
         )}
         style={{
@@ -359,7 +381,7 @@ export function ThreeDPreviewCarousel({
             const translateX = delta * spread + dragOffset * (isActive ? 0.65 : 0.4)
             const rotateY = delta * (mode === 'tablet' ? -28 : -34)
             const translateZ = isActive ? 0 : -abs * 145
-            const scale = isActive ? 1 : embedded ? 0.66 : abs === 1 ? 0.72 : 0.52
+            const scale = isActive ? 1 : embedded ? 0.5 : abs === 1 ? 0.72 : 0.52
             const opacity = isActive ? 1 : abs === 1 ? 0.36 : 0.25
             const src = withCacheBust(item[item.device])
             const label = ta ? item.labelTa : item.labelEn
@@ -390,14 +412,11 @@ export function ThreeDPreviewCarousel({
                 data-active={isActive} aria-hidden={!isActive}
                 onClick={() => {
                   if (didDragRef.current) return
-                  if (isActive) {
-                    setLightboxOpen(true)
-                  } else {
-                    select(idx)
-                  }
+                  if (!isActive) select(idx)
+                  setLightboxOpen(true)
                 }}
               >
-                <TabletFrame
+                <DeviceFrame phone={item.device === "mobile"}
                     src={src}
                     alt={`${label} (${item.route})`}
                     active={isActive}
@@ -414,7 +433,7 @@ export function ThreeDPreviewCarousel({
           type="button"
           aria-label={ta ? 'முந்தைய திரை' : 'Previous screen'}
           onClick={() => stepBy(-1)}
-          className="absolute left-1 bottom-1 sm:bottom-auto z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d8ae6e] bg-[#fff9f0]/95 text-[#7a1f2b] shadow-md transition hover:bg-[#7a1f2b] hover:text-white sm:left-2 sm:h-10 sm:w-10"
+          className="absolute left-1 bottom-1 sm:bottom-auto z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A227] bg-[#FFF9F0]/95 text-[#7A1F2B] shadow-md transition hover:bg-[#7A1F2B] hover:text-[#FFFFFF] sm:left-0 sm:h-10 sm:w-10"
         >
           <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
@@ -423,19 +442,19 @@ export function ThreeDPreviewCarousel({
           type="button"
           aria-label={ta ? 'அடுத்த திரை' : 'Next screen'}
           onClick={() => stepBy(1)}
-          className="absolute right-1 bottom-1 sm:bottom-auto z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d8ae6e] bg-[#fff9f0]/95 text-[#7a1f2b] shadow-md transition hover:bg-[#7a1f2b] hover:text-white sm:right-2 sm:h-10 sm:w-10"
+          className="absolute right-1 bottom-1 sm:bottom-auto z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A227] bg-[#FFF9F0]/95 text-[#7A1F2B] shadow-md transition hover:bg-[#7A1F2B] hover:text-[#FFFFFF] sm:right-0 sm:h-10 sm:w-10"
         >
           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       </div>
 
       {/* Active screen caption + compact dot navigation */}
-      <div className="mt-4 text-center">
+      <div className="mt-1 text-center">
 
-        <h3 style={{ margin: '4px 0 4px', fontSize: embedded ? 22 : undefined, color: '#7a1f2b' }}>
+        <h3 style={{ margin: '4px 0 4px', fontSize: embedded ? 22 : undefined, color: '#7A1F2B' }}>
           {ta ? current.labelTa : current.labelEn}
         </h3>
-        <p className="mx-auto max-w-md text-xs sm:text-sm" style={{ color: '#65554c', lineHeight: 1.5 }}>
+        <p className="mx-auto max-w-md text-xs sm:text-sm" style={{ color: '#4A433E', lineHeight: 1.5 }}>
           {ta ? current.descTa : current.descEn}
         </p>
 
@@ -443,7 +462,7 @@ export function ThreeDPreviewCarousel({
         <div
           role="tablist"
           aria-label={ta ? 'திரைத் தேர்வு' : 'Choose screen preview'}
-          className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5"
+          className="mt-2 flex flex-wrap items-center justify-center gap-1.5"
         >
           {items.map((item, idx) => {
             const selected = idx === safeIndex
@@ -458,7 +477,7 @@ export function ThreeDPreviewCarousel({
                 onClick={() => select(idx)}
                 className={cn(
                   'h-2.5 rounded-full transition-all',
-                  selected ? 'w-7 bg-[#7a1f2b]' : 'w-2.5 bg-[#d8c1a3] hover:bg-[#b55214]'
+                  selected ? 'w-7 bg-[#7A1F2B]' : 'w-2.5 bg-[#F7EDE0] border border-[#C9A227] hover:bg-[#E8751A]'
                 )}
               />
             )
@@ -466,82 +485,88 @@ export function ThreeDPreviewCarousel({
         </div>
       </div>
 
-      {/* Fullscreen lightbox */}
-      <AnimatePresence>
-        {lightboxOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={ta ? current.labelTa : current.labelEn}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c040b]/85 p-4 backdrop-blur-sm sm:p-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.16 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#e4c48f]/40 bg-[#fff9f0] shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-[#ebdcca] bg-white px-5 py-3.5">
-                <div className="min-w-0">
-                  <div className="truncate font-semibold text-[#7a1f2b]">
-                    {ta ? current.labelTa : current.labelEn}
+      {/* Fullscreen lightbox (portaled to document.body top layer) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxOpen && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={ta ? current.labelTa : current.labelEn}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                onClick={() => setLightboxOpen(false)}
+                className="fixed inset-0 z-[9999] flex h-[100dvh] w-screen items-center justify-center bg-[#1F1A17] p-3 sm:p-6"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.16 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#C9A227]/40 bg-[#FFF9F0] shadow-2xl"
+                >
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#F7EDE0] bg-[#FFFFFF] px-5 py-3.5">
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold text-[#7A1F2B]">
+                        {ta ? current.labelTa : current.labelEn}
+                      </div>
+                      <div className="truncate text-xs text-[#4A433E]">
+                        {mode === 'tablet' ? (ta ? 'டேப்லெட்' : 'Tablet') : ta ? 'மொபைல்' : 'Phone'}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={ta ? 'முந்தைய திரை' : 'Previous screen'}
+                        onClick={() => stepBy(-1)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7EDE0] bg-[#FFF9F0] text-[#7A1F2B] hover:bg-[#F7EDE0]"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={ta ? 'அடுத்த திரை' : 'Next screen'}
+                        onClick={() => stepBy(1)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7EDE0] bg-[#FFF9F0] text-[#7A1F2B] hover:bg-[#F7EDE0]"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={ta ? 'மூடு' : 'Close preview'}
+                        onClick={() => setLightboxOpen(false)}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#7A1F2B] text-[#FFFFFF] hover:bg-[#E8751A]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="truncate text-xs text-[#77645c]">
 
-                    {mode === 'tablet' ? (ta ? 'டேப்லெட்' : 'Tablet') : ta ? 'மொபைல்' : 'Phone'}
+                  <div
+                    onWheel={onZoomWheel}
+                    className="flex-1 overflow-auto overscroll-contain bg-[#1F1A17] p-4 sm:p-6"
+                  >
+                    <PreviewImage
+                      src={currentSrc}
+                      alt={`${ta ? current.labelTa : current.labelEn} (${current.route})`}
+                      className={cn(
+                        'pointer-events-none mx-auto block rounded-lg shadow-xl',
+                        mode === 'mobile'
+                          ? 'h-auto w-full max-w-[420px]'
+                          : 'h-auto max-h-[78dvh] w-auto max-w-full object-contain'
+                      )}
+                    />
                   </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={ta ? 'முந்தைய திரை' : 'Previous screen'}
-                    onClick={() => stepBy(-1)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#ebdcca] bg-[#fff9f0] text-[#7a1f2b] hover:bg-[#fcebd6]"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={ta ? 'அடுத்த திரை' : 'Next screen'}
-                    onClick={() => stepBy(1)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#ebdcca] bg-[#fff9f0] text-[#7a1f2b] hover:bg-[#fcebd6]"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={ta ? 'மூடு' : 'Close preview'}
-                    onClick={() => setLightboxOpen(false)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#7a1f2b] text-white hover:bg-[#56121c]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex-1 overflow-auto bg-[#2a1016] p-4 sm:p-6">
-                <PreviewImage
-                  src={currentSrc}
-                  alt={`${ta ? current.labelTa : current.labelEn} (${current.route})`}
-                  className={cn(
-                    'pointer-events-none mx-auto block rounded-lg shadow-xl',
-                    mode === 'mobile'
-                      ? 'h-auto w-full max-w-[420px]'
-                      : 'h-auto max-h-[76vh] w-auto max-w-full object-contain'
-                  )}
-                />
-              </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   )
 }
